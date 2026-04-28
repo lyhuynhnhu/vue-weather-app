@@ -18,7 +18,12 @@
           No results match your query, try checking for typos or using complete words.
         </p>
         <template v-else>
-          <li class="py-2 cursor-pointer" v-for="result in searchResults" :key="result.id">
+          <li
+            v-for="result in searchResults"
+            :key="result.id"
+            @click="previewCity(result)"
+            class="py-2 cursor-pointer"
+          >
             {{ result.properties.full_address }}
           </li>
         </template>
@@ -30,9 +35,11 @@
 <script setup>
 import axios from 'axios';
 import { ref } from 'vue';
+import { useRouter } from 'vue-router';
 
 const mapboxAPIKey =
   'pk.eyJ1Ijoiam9obmtvbWFybmlja2kiLCJhIjoiY2t5NjFzODZvMHJkaDJ1bWx6OGVieGxreSJ9.IpojdT3U3NENknF6_WhR2Q';
+const router = useRouter();
 const searchQuery = ref('');
 const queryTimeout = ref(null);
 const searchResults = ref(null);
@@ -54,5 +61,18 @@ const getSearchResults = () => {
     }
     searchResults.value = null;
   }, 300);
+};
+
+const previewCity = (result) => {
+  const [city, state] = result.properties.full_address.split(', ');
+  router.push({
+    name: 'city',
+    params: { state: state.replaceAll(' ', ''), city: city },
+    query: {
+      lat: result.geometry.coordinates[1],
+      lng: result.geometry.coordinates[0],
+      preview: true,
+    },
+  });
 };
 </script>
