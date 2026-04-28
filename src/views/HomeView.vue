@@ -9,10 +9,7 @@
         class="py-2 px-1 w-full bg-transparent border-b focus:border-secondary focus:outline-none focus:shadow-[0px_1px_0_0_#004E71]"
       />
 
-      <ul
-        v-if="searchResults"
-        class="absolute bg-secondary text-white w-full shadow-md py-2 px-1 top-[66px]"
-      >
+      <ul v-if="searchResults" class="absolute bg-secondary text-white w-full shadow-md top-[66px]">
         <p v-if="searchError">Sorry, something went wrong</p>
         <p v-if="!searchError && searchResults.length === 0">
           No results match your query, try checking for typos or using complete words.
@@ -22,7 +19,7 @@
             v-for="result in searchResults"
             :key="result.id"
             @click="previewCity(result)"
-            class="py-2 cursor-pointer"
+            class="p-2 cursor-pointer hover:bg-black/30"
           >
             {{ result.properties.full_address }}
           </li>
@@ -67,7 +64,7 @@ const previewCity = (result) => {
   const [city, state] = result.properties.full_address.split(', ');
   router.push({
     name: 'city',
-    params: { state: state.replaceAll(' ', ''), city: city },
+    params: { state: state, city: city },
     query: {
       lat: result.geometry.coordinates[1],
       lng: result.geometry.coordinates[0],
